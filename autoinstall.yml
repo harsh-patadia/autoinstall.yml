@@ -1,0 +1,28 @@
+#cloud-config
+autoinstall:
+  version: 1
+
+  identity:
+    hostname: devbox
+    username: harsh
+    password: "*"   # disables password login cleanly
+
+  ssh:
+    install-server: true
+    allow-pw: false   # must be false if no password
+
+  packages:
+    - git
+    - curl
+    - wget
+    - vim
+    - htop
+    - build-essential
+    - python3
+    - python3-pip
+    - software-properties-common
+    - apt-transport-https
+
+  late-commands:
+    # Update system
+    - curtin in-target -- apt update
